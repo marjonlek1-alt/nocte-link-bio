@@ -1,0 +1,284 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>NOCTE | LINK</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#e5e2e1",
+                    "on-tertiary-container": "#636469",
+                    "on-primary": "#2f3131",
+                    "inverse-on-surface": "#313030",
+                    "on-tertiary-fixed-variant": "#46464b",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-primary-fixed": "#1a1c1c",
+                    "tertiary-fixed": "#e3e2e7",
+                    "secondary-fixed-dim": "#c9c6c5",
+                    "on-primary-container": "#636565",
+                    "background": "#131313",
+                    "tertiary-container": "#e3e2e7",
+                    "on-secondary-fixed-variant": "#474646",
+                    "surface-variant": "#353535",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "tertiary-fixed-dim": "#c6c6cb",
+                    "tertiary": "#ffffff",
+                    "on-surface-variant": "#c4c7c8",
+                    "on-tertiary-fixed": "#1a1b1f",
+                    "on-tertiary": "#2f3034",
+                    "inverse-primary": "#5d5f5f",
+                    "surface-container": "#20201f",
+                    "primary-container": "#e2e2e2",
+                    "primary": "#ffffff",
+                    "on-surface": "#e5e2e1",
+                    "surface-container-highest": "#353535",
+                    "surface-bright": "#393939",
+                    "on-secondary": "#313030",
+                    "surface-dim": "#131313",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-fixed": "#e2e2e2",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-container": "#b7b4b4",
+                    "on-primary-fixed-variant": "#454747",
+                    "on-background": "#e5e2e1",
+                    "on-error": "#690005",
+                    "surface": "#131313",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#c6c6c7",
+                    "secondary-fixed": "#e5e2e1",
+                    "outline-variant": "#444748",
+                    "secondary": "#c9c6c5",
+                    "surface-container-low": "#1c1b1b",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "secondary-container": "#474646",
+                    "outline": "#8e9192"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "container-margin-mobile": "20px",
+                    "section-gap": "120px",
+                    "gutter": "24px",
+                    "container-margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["72px", {"lineHeight": "72px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.2em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    background-color: #030303;
+    overflow-x: hidden;
+    color: #e5e2e1
+    }
+.grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDoOFioBPTwUxrWD03C4sy_5aoUI-KUG8tBZdtDJ806PUDKffYCJ2hDC2Awu0lDub8oltwLPI8kS45wfRAdo1skuliMs3Riq661zo9sCyywt0XAnr2iXzmr-2Hg0dYhs9ufkaB28v1M_7IjovaYH3c-DPMwklCYIx-44QxniagA9WQBuDPj9MQffJ6CyFlRPQBL3Kl7s4TP7cCUu4ha_uhSiCOTBwR8GUoi72UN-TXgQl2MG_kIi6fxygA4tswBu8H7Q1qEoTPhjw)
+    }
+.atmospheric-orb {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+    filter: blur(80px);
+    z-index: 1
+    }
+.glass-card {
+    background: rgba(26, 26, 26, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid #2A2A2A
+    }
+.custom-scrollbar::-webkit-scrollbar {
+    width: 2px
+    }
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #030303
+    }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #fff
+    }
+
+/* Floating Animation */
+@keyframes ambientDrift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+.ambient-float {
+    animation: ambientDrift 6s ease-in-out infinite;
+}
+
+.ambient-float-delay-1 {
+    animation: ambientDrift 7s ease-in-out infinite;
+    animation-delay: -1.5s;
+}
+
+.ambient-float-delay-2 {
+    animation: ambientDrift 8s ease-in-out infinite;
+    animation-delay: -3s;
+}
+
+/* Hover Effects */
+.grid-item-inner {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.grid-item-container:hover .grid-item-inner {
+    transform: scale(1.08);
+    filter: brightness(1.2);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+    z-index: 10;
+}
+
+.grid-item-container {
+    perspective: 1000px;
+}
+</style>
+</head>
+<body class="font-body-sm selection:bg-primary selection:text-on-primary">
+<!-- Background Effects -->
+<div class="grain-overlay"></div>
+<div class="atmospheric-orb -top-40 -left-40 animate-pulse" style="animation-duration: 8s; transform: translate(0.5px, -0.6925px);"></div>
+<div class="atmospheric-orb bottom-0 -right-40" style="animation-duration: 12s; transform: translate(1px, -1.385px);"></div>
+<main class="relative z-20 min-h-screen flex items-center justify-center py-12 px-container-margin-mobile">
+<!-- Phone Frame Container -->
+<div class="w-full max-w-[420px] aspect-[9/19.5] relative rounded-[3rem] p-3 border-[6px] border-surface-container-high shadow-2xl overflow-hidden bg-background">
+<!-- Mobile Screen Canvas -->
+<div class="w-full h-full rounded-[2.5rem] overflow-hidden relative flex flex-col glass-card">
+<!-- Inner Background Image Layer -->
+<div class="absolute inset-0 z-0">
+<img alt="Background Texture" class="w-full h-full object-cover opacity-30 blur-xl scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYWeFI-fQ3wQHvtrzqUcZJo0EQG5yoHYwYjBKzeleXGg_qBoypfBlcUqtWdinTwi1hN5s7n2Y8K-_dc0cXcCanjiPTwFrr2nd8YnC-Oz68n3fxAuIHUPO8shAJN4b_RW0RWEGwmDJ6gIlz4qv2q_hzp_2uPJWte5-Ovg05hTOMrCR3X2bkzEQbTpSGsEEGy73sZ7VMAmqQDfRZQXC4kdFvgDwNVvtmhKwjHOG4P8AvpPHvRjRjPosOw-UOMoS9kZDZSnox64aNcQ">
+</div>
+<!-- Top Bar -->
+<header class="relative z-30 px-6 pt-10 pb-4 flex justify-between items-center bg-gradient-to-b from-black/60 to-transparent">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps text-label-caps tracking-[0.3em] text-primary">NOCTE LINK</span>
+<button class="hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="open_in_new">open_in_new</span>
+</button>
+</header>
+<!-- Scrollable Content Section -->
+<div class="relative z-30 flex-1 overflow-y-auto custom-scrollbar px-6 pb-12">
+<!-- Profile Header -->
+<div class="flex flex-col items-center mt-6 text-center">
+<div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-surface-variant to-primary mb-4">
+<div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden"><img alt="NOCTE Logo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpKuT7Vxe8eCJ85Zx9lEpw-kh3bliVbH0XEsc_t7PJu_c7B-zK0jsO0pcluMeEFZM9TGXaaO_9PNK2mHizeivfCAbEynt9RkZzfnY0rhhSTavZZHtLS2bNSOJrXCVaMp1OJ47nbagr4IjDJ7rTE-d-uwGL6OSFtVXlCaFHda5bPIJshyI2ePKyxeeRfjf9Zrm_3FEr2s7gVZg6JwRtQrae-r7C5Tmilxq2k-JH6nQDyY86BVJ2PORIStUuQZXbSOSqcn2QdoSrZA"></div>
+</div>
+<h1 class="font-display-lg-mobile text-[24px] leading-tight font-extrabold text-primary mb-1 uppercase">@idnocte</h1>
+<p class="font-label-caps text-label-caps text-outline tracking-widest mb-6">MORE THAN STYLE</p>
+<p class="font-body-sm text-on-surface-variant mb-8 px-4 leading-relaxed">
+                            Affordable culture accessories&nbsp;<div>Rings • Bracelets • Necklaces <br>More Than Style
+                        </div></p>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-3 gap-3 mb-8">
+<div class="glass-card py-3 flex flex-col items-center justify-center text-center">
+<span class="font-label-caps text-[10px] text-outline mb-1">DARK</span>
+<span class="font-label-caps text-[10px] text-primary">STREET</span>
+</div>
+<div class="glass-card py-3 flex flex-col items-center justify-center text-center">
+<span class="font-label-caps text-[10px] text-outline mb-1">UNISEX</span>
+<span class="font-label-caps text-[10px] text-primary">DAILY</span>
+</div>
+<div class="glass-card py-3 flex flex-col items-center justify-center text-center">
+<span class="font-label-caps text-[10px] text-outline mb-1">LOCAL</span>
+<span class="font-label-caps text-[10px] text-primary">IDN</span>
+</div>
+</div>
+<!-- Main CTA -->
+<a class="flex items-center justify-center gap-3 bg-white text-black py-4 px-6 rounded-lg font-label-caps text-label-caps mb-8 hover:bg-primary-container transition-all group overflow-hidden relative" href="https://www.instagram.com/idnocte/" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined" data-icon="photo_camera" style="font-size: 18px;">photo_camera</span>
+<span class="relative z-10">VISIT OUR INSTAGRAM</span>
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</a>
+<!-- Visual Mood Grid (feed-grid) -->
+<div class="grid grid-cols-3 gap-2 mb-8 h-48 feed-grid">
+<!-- Item 1 -->
+<div class="grid-item-container overflow-visible rounded-lg ambient-float">
+<div class="grid-item-inner w-full h-full overflow-hidden rounded-lg border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="An editorial fashion shot of a model wearing layered necklaces and a dark hoodie in an urban, midnight city setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5LOglDz7hr7ZPQm7FqZOgfwbYtOnu_dBpmL3_EeZaXsoEBuaernSlL2Nn96a5lcYbC4QRn5kLti15n7PV6_iQValqR-2gkNQUPHCsOoRq2UYQLyl8B4-iqys2vo0SUPYozFsvHWHiKZudbntCuhVF9gBqb99_K7t_UoqyaKd6Zlu-4VAutXFtdaoX5G5qSG6tcM2eRPX9W_Ap5AkwR7UrbWqNKPJS57ddJ9MhhM-4n_rqqXwFFJjw1ntTlojJu6FuL8H9L2M22Q">
+</div>
+</div>
+<!-- Item 2 (Replaced with IMAGE_6) -->
+<div class="grid-item-container overflow-visible rounded-lg ambient-float-delay-1">
+<div class="grid-item-inner w-full h-full overflow-hidden rounded-lg border border-outline-variant/30">
+<img alt="NOCTE Rings detail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnbnz0bjxbz2uXcoXqVt7pD7a9ZxLbntpDYXkBhLzszkPP-bQ5DRYG3qqgtwYziqv7uCkB0PBm-EA-8TZ78pB6D1F-ajfCvY200c5s7NdeNpWgNMWUn_SNi4MtWHzaaFH7-v4rfrqvlYfCNmEO86AFe8YVri4UlPneTC--znmQF9JuWPtyZui3-vBtgNfJCcJwqqRKN0eaez0S32GIemJ10RPDVQw8KHKO1kcZl0JIQKMokKqHRCTNxL2nOHyn0d50YMaDqPUhPQ">
+</div>
+</div>
+<!-- Item 3 -->
+<div class="grid-item-container overflow-visible rounded-lg ambient-float-delay-2">
+<div class="grid-item-inner w-full h-full overflow-hidden rounded-lg border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A lifestyle product shot featuring a dark leather bracelet with silver accents laying on top of a black granite slab." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQJrmnbuyTWUsphxV1wfDoX5zicXOxoyO0yicHDLVsIo-wDm4-berAv4BNu1LMJqa9jJwVxlmwelN_GxLQx4xlyjn6-ucJUCxxl1s7GDtr8HdH-ELbDvpkiY6J43xuXVbjZZ5VZ_WxuQoGLaa14oz1SqiVIDyo145t-uIwyP66_fVQyGn_3dpgUvTxwoGb3nzSVEsUWoyf9GXBma4l1Q-UDzAkDLosI3xKwItIi0K5p2w_-I4SMSpP7OLpH6TY4Cw0-UR4BiwrJQ">
+</div>
+</div>
+</div>
+<!-- Next Direction Card -->
+<div class="glass-card p-6 rounded-xl border-dashed border-outline-variant/50 relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-16 h-16 bg-primary opacity-5 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-[10px] text-outline">UPCOMING RELEASE</span>
+<span class="material-symbols-outlined text-outline text-[16px]" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-[18px] text-primary font-bold mb-1">Midnight Essential</h3>
+<p class="text-on-surface-variant text-[12px]">Next Direction: A curation of fundamental details for the modern archive.</p>
+</div>
+<!-- Footer -->
+<footer class="mt-12 text-center pb-6">
+<p class="font-label-caps text-[10px] text-outline tracking-widest">
+                            NOCTE · MORE THAN STYLE
+                        </p>
+</footer>
+</div>
+<!-- Navigation Decor -->
+<div class="h-1.5 w-32 bg-outline-variant/20 absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full z-40"></div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Subtle parallax effect on move
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            
+            const orbs = document.querySelectorAll('.atmospheric-orb');
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 0.5;
+                orb.style.transform = `translate(${moveX * speed}px, ${moveY * speed}px)`;
+            });
+        });
+    </script>
+
+
+</body></html>
